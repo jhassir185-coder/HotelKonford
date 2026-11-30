@@ -93,9 +93,9 @@ public class HomeController {
         model.addAttribute("alertas", alertas);
         model.addAttribute("empleado", emp);
 
-        var todas = asistenciaRepository.findAll();
+        var todas = asistenciaRepository.findAllByOrderByIdDesc();
         model.addAttribute("ultimasAsistencias", todas.size() > 5 ?
-                todas.subList(todas.size() - 5, todas.size()) : todas);
+                todas.subList(0, 5) : todas);
 
         return "admin/dashboard";
     }

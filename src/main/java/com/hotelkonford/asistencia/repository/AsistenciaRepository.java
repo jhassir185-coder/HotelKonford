@@ -11,4 +11,7 @@ public interface AsistenciaRepository extends JpaRepository<Asistencia, Integer>
     List<Asistencia> findByEmpleado(Empleado empleado);
     Optional<Asistencia> findByEmpleadoAndFecha(Empleado empleado, LocalDate fecha);
     List<Asistencia> findByFecha(LocalDate fecha);
+
+    List<Asistencia> findAllByOrderByIdDesc();
+    List<Asistencia> findByEmpleadoOrderByIdDesc(Empleado empleado);
 }

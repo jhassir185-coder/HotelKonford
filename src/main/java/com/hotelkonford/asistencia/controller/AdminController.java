@@ -261,7 +261,7 @@ public class AdminController {
     public String listarAsistencias(@RequestParam(name = "fechaInicio", required = false) String fechaInicio,
                                     @RequestParam(name = "fechaFin", required = false) String fechaFin,
                                     Model model) {
-        List<Asistencia> lista = asistenciaRepository.findAll();
+        List<Asistencia> lista = asistenciaRepository.findAllByOrderByIdDesc();
 
         if (fechaInicio != null && !fechaInicio.trim().isEmpty() && fechaFin != null && !fechaFin.trim().isEmpty()) {
             try {
@@ -295,7 +295,7 @@ public class AdminController {
                                                 @RequestParam(name = "fechaFin", required = false) String fechaFin,
                                                 Model model) {
         Empleado emp = empleadoRepository.findById(id).orElse(null);
-        List<Asistencia> lista = emp != null ? asistenciaRepository.findByEmpleado(emp) : asistenciaRepository.findAll();
+        List<Asistencia> lista = emp != null ? asistenciaRepository.findByEmpleadoOrderByIdDesc(emp) : asistenciaRepository.findAllByOrderByIdDesc();
 
         if (fechaInicio != null && !fechaInicio.trim().isEmpty() && fechaFin != null && !fechaFin.trim().isEmpty()) {
             try {
