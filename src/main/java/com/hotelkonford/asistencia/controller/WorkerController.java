@@ -54,7 +54,7 @@ public class WorkerController {
     @GetMapping("/permisos")
     public String verPermisos(Model model) {
         Empleado emp = getEmpleadoActual();
-        model.addAttribute("permisos", permisoRepository.findByEmpleado(emp));
+        model.addAttribute("permisos", permisoRepository.findByEmpleadoOrderByIdDesc(emp));
         return "trabajador/permisos";
     }
 

@@ -8,4 +8,6 @@ import java.util.List;
 public interface PermisoRepository extends JpaRepository<Permiso, Integer> {
     List<Permiso> findByEstado(String estado);
     List<Permiso> findByEmpleado(Empleado empleado);
+    List<Permiso> findAllByOrderByIdDesc();
+    List<Permiso> findByEmpleadoOrderByIdDesc(Empleado empleado);
 }

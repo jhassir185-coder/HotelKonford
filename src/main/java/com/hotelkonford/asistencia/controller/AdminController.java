@@ -240,19 +240,37 @@ public class AdminController {
     // GESTIÓN DE PERMISOS
     @GetMapping("/permisos")
     public String listarPermisos(Model model) {
-        model.addAttribute("permisos", permisoRepository.findAll());
+        model.addAttribute("permisos", permisoRepository.findAllByOrderByIdDesc());
         return "admin/permisos";
     }
 
     @PostMapping("/permisos/responder")
     public String responderPermiso(@RequestParam Integer id,
-                                    @RequestParam String accion,
-                                    @RequestParam String comentario) {
+                                   @RequestParam String accion,
+                                   @RequestParam String comentario) {
         permisoRepository.findById(id).ifPresent(p -> {
             p.setEstado(accion);
             p.setComentarioJefa(comentario);
             permisoRepository.save(p);
         });
+        return "redirect:/admin/permisos";
+    }
+
+    @GetMapping("/permisos/eliminar/{id}")
+    public String eliminarPermiso(@PathVariable Integer id, RedirectAttributes ra) {
+        try {
+            Permiso p = permisoRepository.findById(id).orElse(null);
+            if (p != null) {
+                if (p.getComprobanteRuta() != null && !p.getComprobanteRuta().isEmpty()) {
+                    java.nio.file.Path filePath = java.nio.file.Paths.get("uploads/permisos/" + p.getComprobanteRuta());
+                    java.nio.file.Files.deleteIfExists(filePath);
+                }
+                permisoRepository.delete(p);
+                ra.addFlashAttribute("success", "Solicitud de permiso eliminada correctamente.");
+            }
+        } catch (Exception e) {
+            ra.addFlashAttribute("error", "No se pudo eliminar el permiso: " + e.getMessage());
+        }
         return "redirect:/admin/permisos";
     }
 
