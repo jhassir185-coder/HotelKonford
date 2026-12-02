@@ -378,7 +378,7 @@ public class AdminController {
         }
 
         for (int i = 0; i < columnas.length; i++) {
-            sheet.autoSizeColumn(i);
+            sheet.setColumnWidth(i, 22 * 256);
         }
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
